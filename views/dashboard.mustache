@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Health | Imirire Myiza</title>
+        <style>
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                font-family: Georgia, "Times New Roman", serif;
+                color: #2b2b2b;
+                background-color: #f7fbf7;
+                line-height: 1.55;
+            }
+            header {
+                background-color: #2c6b3f;
+                color: white;
+                padding: 12px 7%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .title {
+                color: white;
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 22px;
+                font-weight: bold;
+            }
+            .title img {
+                width: 40px;
+                height: 40px;
+                object-fit: contain;
+            }
+            .header-right {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+            }
+            .profile-container {
+                position: relative;
+            }
+            .profile-button {
+                border: none;
+                background: transparent;
+                color: white;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-family: Verdana, sans-serif;
+            }
+            .profile-icon {
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                background-color: white;
+                color: #2c6b3f;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 17px;
+            }
+            .profile-summary {
+                display: none;
+                position: absolute;
+                right: 0;
+                top: 48px;
+                width: 300px;
+                background: white;
+                color: #333;
+                padding: 22px;
+                border-radius: 8px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+                z-index: 100;
+            }
+            .profile-summary.show {
+                display: block;
+            }
+            .profile-summary h3 {
+                color: #204d2c;
+                margin-bottom: 10px;
+            }
+            .profile-summary p {
+                font-family: Verdana, sans-serif;
+                font-size: 13px;
+                margin-bottom: 7px;
+            }
+            .summary-section {
+                margin-top: 15px;
+                padding-top: 12px;
+                border-top: 1px solid #ddd;
+            }
+            .logout {
+                color: white;
+                text-decoration: none;
+                font-family: Verdana, sans-serif;
+                font-size: 13px;
+                font-weight: bold;
+            }
+            .logout:hover { text-decoration: underline;}
+            .page {
+                width: 84%;
+                max-width: 1200px;
+                margin: 40px auto 70px;
+            }
+            .welcome {
+                margin-bottom: 30px;
+            }
+            .welcome h1 {
+                color: #204d2c;
+                font-size: 34px;
+                margin-bottom: 5px;
+            }
+            .welcome p {
+                font-family: Verdana, sans-serif;
+                color: #555;
+            }
+
+            .health-section {
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            }
+            .health-section h2 {
+                color: #204d2c;
+                margin-bottom: 8px;
+            }
+            .health-intro {
+                font-family: Verdana, sans-serif;
+                font-size: 13px;
+                color: #666;
+                margin-bottom: 25px;
+            }
+
+            .form-grid {
+                display: grid;
+                grid-template-columns:repeat(2, 1fr);
+                gap: 20px;
+            }
+            .form-group {
+                display: flex;
+                flex-direction: column;
+            }
+            .form-group label {
+                font-family: Verdana, sans-serif;
+                font-size: 13px;
+                font-weight: bold;
+                margin-bottom: 6px;
+            }
+            .form-group input {
+                padding: 11px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-family: Verdana, sans-serif;
+            }
+            .form-group input:focus {
+                outline: none;
+                border-color: #2c6b3f;
+            }
+            .required {
+                color: #b13b3b;
+            }
+            .optional {
+                color: #777;
+                font-weight: normal;
+                font-size: 11px;
+            }
+            .range {
+                font-family: Verdana, sans-serif;
+                font-size: 11px;
+                color: #777;
+                margin-top: 4px;
+            }
+            .save-button {
+                margin-top: 25px;
+                padding: 12px 25px;
+                border: none;
+                border-radius: 4px;
+                background-color: #2c6b3f;
+                color: white;
+                font-family: Verdana, sans-serif;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            .save-button:hover {
+                background-color: #245534;
+            }
+            .clear-button {
+                margin-top: 25px;
+                margin-left: 12px;
+                padding: 12px 25px;
+                border: 1px solid #2c6b3f;
+                border-radius: 4px;
+                background-color: white;
+                color: #2c6b3f;
+                font-family: Verdana, sans-serif;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            .clear-button:hover {
+                background-color: #e9f3e8;
+            }
+
+            .bmi-result {
+                display: none;
+                margin-top: 25px;
+                padding: 20px;
+                background-color: #e9f3e8;
+                border-left: 5px solid #2c6b3f;
+                border-radius: 5px;
+            }
+
+            .bmi-result.show {
+                display: block;
+            }
+            .bmi-result h3 {
+                color: #204d2c;
+                margin-bottom: 5px;
+            }
+            .bmi-number {
+                font-size: 28px;
+                font-weight: bold;
+                color: #2c6b3f;
+            }
+
+            .bmi-category {
+                font-size: 18px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            .bmi-ranges {
+                margin-top: 35px;
+                background-color: #f7fbf7;
+                padding: 20px;
+                border-radius: 7px;
+            }
+            .bmi-ranges h3 {
+                color: #204d2c;
+                margin-bottom: 12px;
+            }
+            .bmi-ranges table {
+                width: 100%;
+                border-collapse: collapse;
+                font-family: Verdana, sans-serif;
+                font-size: 12px;
+            }
+
+            .bmi-ranges th,
+            .bmi-ranges td {
+                padding: 9px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .bmi-ranges th { color: #204d2c;}
+
+            .food-section {
+                margin-top: 30px;
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            }
+            .food-section h2 {
+                color: #204d2c;
+                margin-bottom: 8px;
+            }
+            .food-section p {
+                font-family: Verdana, sans-serif;
+                font-size: 13px;
+                color: #666;
+            }
+
+            .food-upload {
+                margin-top: 20px;
+                border: 2px dashed #a9c8ad;
+                padding: 35px;
+                text-align: center;
+                border-radius: 8px;
+                background-color: #f7fbf7;
+            }
+            .food-upload input {
+                margin-top: 15px;
+            }
+            .advice-section {
+                margin-top: 30px;
+                background-color: #e9f3e8;
+                padding: 30px;
+                border-radius: 10px;
+            }
+            .advice-section h2 {
+                color: #204d2c;
+                margin-bottom: 10px;
+            }
+            .advice-placeholder {
+                background: white;
+                padding: 25px;
+                border-radius: 7px;
+                color: #777;
+                font-family: Verdana, sans-serif;
+                font-size: 13px;
+            }
+            @media (max-width: 750px) {
+                .page { width: 92%; }
+                .form-grid { grid-template-columns: 1fr; }
+                .header-right {gap: 10px; }
+                .profile-summary { right: -20px;}
+                .welcome h1 {font-size: 28px;}
+            }
+        </style>
+    </head>
+
+
+    <body>
+        <header>
+            <a href="/" class="title">
+                <img src="/images/logo.png" alt="Logo">
+                <span>Imirire Myiza</span>
+            </a>
+
+            <div class="header-right">
+                <div class="profile-container">
+                    <button class="profile-button" onclick="toggleProfile()">
+                        <span class="profile-icon"> 👤</span>
+                        Profile
+                    </button>
+                    <div id="profileSummary" class="profile-summary">
+                        <h3>My Information</h3>
+                        <p> <strong>Name:</strong> {{user.name}}</p>
+                        <p> <strong>Phone:</strong>{{user.phone}}</p>
+                        {{#user.healthData}}
+                        <div class="summary-section">
+                            <h3>Health Information</h3>
+                            {{#weight}}
+                            <p> <strong>Weight:</strong> {{weight}} kg </p>
+                            {{/weight}}
+
+                            {{#height}}
+                            <p> <strong>Height:</strong> {{height}} m </p>
+                            {{/height}}
+
+                            {{#bloodPressure}}
+                            <p><strong>Blood Pressure:</strong> {{bloodPressure}}</p>
+                            {{/bloodPressure}}
+
+                            {{#vitaminD}}
+                            <p><strong>Vitamin D:</strong> {{vitaminD}}</p>
+                            {{/vitaminD}}
+
+                            {{#vitaminB12}}
+                            <p> <strong>Vitamin B12:</strong> {{vitaminB12}}</p>
+                            {{/vitaminB12}}
+
+                            {{#iron}}
+                            <p> <strong>Iron:</strong>{{iron}}</p>
+                            {{/iron}}
+
+                            {{#cholesterol}}
+                            <p><strong>Cholesterol:</strong>{{cholesterol}} </p>
+                            {{/cholesterol}}
+
+                            {{#fpg}}
+                            <p> <strong>FPG:</strong> {{fpg}}</p>
+                            {{/fpg}}
+
+                            {{#calcium}}
+                            <p> <strong>Calcium:</strong>{{calcium}}</p>
+                            {{/calcium}}
+
+                            {{#magnesium}}
+                            <p> <strong>Magnesium:</strong>{{magnesium}} </p>
+                            {{/magnesium}}
+
+                            {{#rbc}}
+                            <p><strong>RBC:</strong> {{rbc}} </p>
+                            {{/rbc}}
+
+                            {{#rbs}}
+                            <p> <strong>RBS:</strong> {{rbs}}</p>
+                            {{/rbs}}
+                        </div>
+                        {{/user.healthData}}
+                    </div>
+                </div>
+
+                <!-- logout -->
+                <a href="/logout" class="logout">Logout</a>
+            </div>
+        </header>
+
+        <main class="page">
+            <section class="welcome">
+                <h1>Welcome, {{user.name}}</h1>
+                <p>Enter your health information to receive personalized nutrition advice.</p>
+            </section>
+            {{! health info }}
+            <section class="health-section">
+                <h2>Your Health Information</h2>
+                <p class="health-intro">
+                    Height and weight are required to calculate your BMI.
+                    The other measurements are optional and can be added
+                    later for more personalized recommendations.
+                </p>
+                <form action="/health-data" method="POST" id="healthForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="weight">Weight (kg) <span class="required">*</span></label>
+                            <input type="number" id="weight" name="weight" step="0.1" min="1" placeholder="Enter your weight" value="{{user.healthData.weight}}" required>
+                            <span class="range">Enter your weight in kilograms.</span>
+                        </div>
+
+                        <!-- Height -->
+                        <div class="form-group">
+                            <label for="height"> Height (m) <span class="required">*</span> </label>
+                            <input type="number" id="height" name="height" step="0.01" min="0.5" placeholder="Enter your height" value="{{user.healthData.height}}" required>
+                            <span class="range"> Example unit: metres (m) </span>
+                        </div>
+                        <!-- BLOOD PRESSURE -->
+                        <div class="form-group">
+                            <label for="bloodPressure">Blood Pressure <span class="optional">(Optional)</span></label>
+                            <input type="text" id="bloodPressure" name="bloodPressure" placeholder="Enter blood pressure" value="{{user.healthData.bloodPressure}}">
+                            <span class="range">Typical adult reference: around 90/60–120/80 mmHg</span>
+                        </div>
+                        <!-- vit D -->
+                        <div class="form-group">
+                            <label for="vitaminD">Vitamin D <span class="optional">(Optional)</span></label>
+                            <input type="number" id="vitaminD" name="vitaminD" step="0.1" placeholder="Enter Vitamin D level" value="{{user.healthData.vitaminD}}">
+                            <span class="range">Common reference: 30–100 ng/mL</span>
+                        </div>
+                        <!-- vit B12 -->
+                        <div class="form-group">
+                            <label for="vitaminB12">Vitamin B12 <span class="optional">(Optional)</span></label>
+                            <input type="number" id="vitaminB12" name="vitaminB12" step="0.1" placeholder="Enter Vitamin B12 level" value="{{user.healthData.vitaminB12}}">
+                            <span class="range">Common reference: about 200–900 pg/mL</span>
+                        </div>
+                        <!-- IRON -->
+                        <div class="form-group">
+                            <label for="iron">Iron <span class="optional">(Optional)</span></label>
+                            <input type="number" id="iron" name="iron" step="0.1" placeholder="Enter iron level" value="{{user.healthData.iron}}">
+                            <span class="range">Reference ranges vary by laboratory and sex.</span>
+                        </div>
+                        <!-- CHOLESTEROL -->
+                        <div class="form-group">
+                            <label for="cholesterol">Cholesterol <span class="optional">(Optional)</span></label>
+                            <input type="number" id="cholesterol" name="cholesterol" step="0.1" placeholder="Enter cholesterol level" value="{{user.healthData.cholesterol}}">
+                            <span class="range">Total cholesterol: generally desirable below 200 mg/dL</span>
+                        </div>
+                        <!-- FPG -->
+                        <div class="form-group">
+                            <label for="fpg">Fasting Plasma Glucose (FPG) <span class="optional">(Optional)</span></label>
+                            <input type="number" id="fpg" name="fpg" step="0.1" placeholder="Enter FPG" value="{{user.healthData.fpg}}">
+                            <span class="range">Typical fasting reference: 70–99 mg/dL</span>
+                        </div>
+                        <!-- CALCIUM -->
+                        <div class="form-group">
+                            <label for="calcium">Calcium <span class="optional">(Optional)</span></label>
+                            <input type="number" id="calcium" name="calcium" step="0.1" placeholder="Enter calcium level" value="{{user.healthData.calcium}}">
+                            <span class="range">Common reference: about 8.5–10.5 mg/dL</span>
+                        </div>
+                        <!-- Mg -->
+                        <div class="form-group">
+                            <label for="magnesium">Magnesium <span class="optional">(Optional)</span></label>
+                            <input type="number" id="magnesium" name="magnesium" step="0.1" placeholder="Enter magnesium level" value="{{user.healthData.magnesium}}">
+                            <span class="range">Common reference: about 1.7–2.2 mg/dL</span>
+                        </div>
+                        <!-- RBC -->
+                        <div class="form-group">
+                            <label for="rbc">Red Blood Cell Count (RBC) <span class="optional">(Optional)</span></label>
+                            <input type="number" id="rbc" name="rbc" step="0.01" placeholder="Enter RBC count" value="{{user.healthData.rbc}}">
+                            <span class="range">Reference ranges vary by laboratory and sex.</span>
+                        </div>
+                        <!-- RBS -->
+                        <div class="form-group">
+                            <label for="rbs">Random Blood Sugar (RBS) <span class="optional">(Optional)</span></label>
+                            <input type="number" id="rbs" name="rbs" step="0.1" placeholder="Enter RBS" value="{{user.healthData.rbs}}">
+                            <span class="range">Reference depends on timing and clinical context.</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="save-button">Save My Information</button>
+                    <button type="button" id="clearBtn" class="clear-button">Update Information (Clear Fields)</button>
+                </form>
+                {{! results bmi }}
+                <div id="bmiResult" class="bmi-result{{#bmiData}} show{{/bmiData}}">
+                    <h3>Your BMI</h3>
+                    <div id="bmiNumber" class="bmi-number">{{#bmiData}}{{bmi}}{{/bmiData}}</div>
+                    <div id="bmiCategory" class="bmi-category">{{#bmiData}}{{category}}{{/bmiData}}</div>
+                    <p id="bmiMessage">{{#bmiData}}{{message}}{{/bmiData}}</p>
+                </div>
+
+                <div class="bmi-ranges">
+                    <h3>BMI Reference Ranges</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>BMI</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Below 18.5</td>
+                                <td>Underweight</td>
+                            </tr>
+                            <tr>
+                                <td>18.5 – 24.9</td>
+                                <td>Normal weight</td>
+                            </tr>
+                            <tr>
+                                <td>25.0 – 29.9</td>
+                                <td>Overweight</td>
+                            </tr>
+                            <tr>
+                                <td>30.0 – 34.9</td>
+                                <td>Obesity Class I</td>
+                            </tr>
+                            <tr>
+                                <td>35.0 and above</td>
+                                <td>Obesity Class II/III</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            {{! scanning }}
+            <section class="food-section">
+                <h2>Scan or Upload Your Food</h2>
+                <p>Upload a picture of your meal to help Imirire Myiza understand what you are eating.</p>
+
+                <div class="food-upload">
+                    <p>Food scanning.....</p>
+                    <input type="file" accept="image/*">
+                </div>
+            </section>
+            {{! Advice }}
+            <section class="advice-section">
+                <h2>Your Personalized Food & Lifestyle Advice</h2>
+                <div class="advice-placeholder">
+                    <p>Your personalized recommendations will appear here after your health information has been analyzed.</p>
+                    <br>
+                    <p>This is for suggestions</p>
+                </div>
+            </section>
+        </main>
+
+        <script>
+            function toggleProfile() {
+                const profile = document.getElementById('profileSummary');
+                profile.classList.toggle('show');
+            }
+            /* Close profile */
+            window.addEventListener('click', function(event) {
+                const profileContainer = document.querySelector('.profile-container');
+                const profile = document.getElementById('profileSummary');
+                if (!profileContainer.contains(event.target)) {
+                    profile.classList.remove('show');
+                }
+            });
+
+            // Clear Fields: blanks the form so the person can re-enter fresh
+            const clearBtn = document.getElementById('clearBtn');
+            clearBtn.addEventListener('click', function() {
+                const inputs = healthForm.querySelectorAll('input');
+                inputs.forEach(function(input) {
+                    input.value = '';
+                });
+                document.getElementById('bmiResult').classList.remove('show');
+                document.getElementById('weight').focus();
+            });
+
+            const healthForm = document.getElementById('healthForm');
+            healthForm.addEventListener('submit', function(event) {
+                const weight = parseFloat(document.getElementById('weight').value);
+                const height = parseFloat(document.getElementById('height').value);
+                if (isNaN(weight) || isNaN(height) || height <= 0 || weight <= 0) {
+                    return;
+                }
+
+                /*BMI Formula*/
+                const bmi = weight / (height * height);
+                const roundedBMI = bmi.toFixed(1);
+                let category = "";
+                let message = "";
+
+                /* Five BMI categorie*/
+                if (bmi < 18.5) {
+                    category = "Underweight";
+                    message = "Your BMI is below the normal adult range.";
+                }
+                else if (bmi < 25) {
+                    category = "Normal weight";
+                    message = "Your BMI is within the normal adult range.";
+                }
+                else if (bmi < 30) {
+                    category = "Overweight";
+                    message = "Your BMI is above the normal adult range.";
+                }
+                else if (bmi < 35) {
+                    category = "Obesity Class I";
+                    message = "Your BMI falls within the obesity range.";
+                }
+                else {
+                    category = "Obesity Class II/III";
+                    message = "Your BMI falls within a higher obesity range.";
+                }
+                document.getElementById('bmiNumber').textContent = roundedBMI;
+                document.getElementById('bmiCategory').textContent = category;
+                document.getElementById('bmiMessage').textContent = message;
+                document.getElementById('bmiResult').classList.add('show');
+            });
+        </script>
+    </body>
+
+</html>
